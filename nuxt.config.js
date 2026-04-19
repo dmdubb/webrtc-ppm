@@ -43,7 +43,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     authSecret: process.env.NUXT_AUTH_SECRET,
     dbPath: process.env.NUXT_DB_PATH || './data/peercall.db',
-    turnCredential: process.env.NUXT_TURN_CREDENTIAL,
+    turnSecret: process.env.NUXT_TURN_SECRET,
     meterIntervalSeconds: parseInt(process.env.NUXT_METER_INTERVAL_SECONDS || '10'),
     // Server-side only — never exposed to client
     ethRpcUrl: process.env.NUXT_ETH_RPC_URL || 'https://sepolia.base.org',
@@ -52,7 +52,6 @@ export default defineNuxtConfig({
       appName: process.env.NUXT_PUBLIC_APP_NAME || 'PeerCall',
       appUrl: process.env.NUXT_PUBLIC_APP_URL || 'http://localhost:3000',
       turnUrl: process.env.NUXT_PUBLIC_TURN_URL || 'turn:localhost:3478',
-      turnUsername: process.env.NUXT_PUBLIC_TURN_USERNAME || 'peercall',
       ratePerMinute: parseFloat(process.env.NUXT_PUBLIC_RATE_PER_MINUTE || '0.10'),
       // Ethereum / Base
       ethChainId: parseInt(process.env.NUXT_PUBLIC_ETH_CHAIN_ID || '84532'),

@@ -25,6 +25,7 @@
 
 import { verifyToken } from '~/server/utils/jwt'
 import { useDb } from '~/server/utils/db'
+import { buildIceServers } from '~/server/utils/turn'
 
 // ── In-memory room registry ───────────────────────────────────────────────────
 // rooms: Map<roomId, Room>
@@ -49,30 +50,7 @@ const sendError = (peer, message) => send(peer, { type: 'error', message })
 
 const getRuntimeCfg = () => useRuntimeConfig()
 
-/**
- * Build ICE server config with short-lived TURN credentials.
- */
-const buildIceServers = (userId) => {
-  const cfg = getRuntimeCfg()
-  const iceServers = [
-    { urls: 'stun:stun.l.google.com:19302' },
-    { urls: 'stun:stun1.l.google.com:19302' },
-  ]
-
-  if (cfg.public.turnUrl && cfg.public.turnUsername && cfg.turnCredential) {
-    // HMAC-based short-lived TURN credentials (RFC 8489 §9.2)
-    // username = timestamp:userId, credential = HMAC-SHA1(secret, username)
-    const expiry = Math.floor(Date.now() / 1000) + 3600 // 1 hour
-    const turnUsername = `${expiry}:${userId}`
-    iceServers.push({
-      urls: cfg.public.turnUrl,
-      username: turnUsername,
-      credential: cfg.turnCredential, // in prod: HMAC-SHA1(turnSecret, turnUsername)
-    })
-  }
-
-  return iceServers
-}
+// buildIceServers imported from ~/server/utils/turn
 
 /**
  * Start the authoritative billing meter for a room.
